@@ -1,33 +1,31 @@
+const track = document.querySelector(".track");
+const slides = track.children;
+const all = slides.length;
+let idx = 0;
+setInterval(() => {
+  idx = (idx + 1) % all;
+  track.style.transform = `translateX(-${idx * (100 / all)}%)`;
+}, 5000);
 
-const track=document.querySelector('.track');
-const slides=track.children;
-const tot=slides.length;
-let idx=0;
-setInterval(()=>{
-  idx=(idx+1)%tot;
-  track.style.transform=`translateX(-${idx*(100/tot)}%)`;
-},5000);
+const s = document.querySelector(".slyr");
+const t = document.querySelector(".trac");
 
+const nxtBtn = document.getElementById("nxtBtn");
+const prevBtn = document.getElementById("preBtn");
 
-const s=document.querySelector('.slyr');
-const t=document.querySelector('.trac');
+let i = 0;
+let total = 9;
 
-const nxtBtn=document.getElementById('next-btn');
-const prevBtn=document.getElementById('prev-btn');
-
-let i=0;
-let total=9;
-
-nxtBtn.addEventListener("click",function (){
-  go(1)
+nxtBtn.addEventListener("click", function () {
+  go(1);
 });
 
-prevBtn.addEventListener("click",function (){
-  go(-1)
+prevBtn.addEventListener("click", function () {
+  go(-1);
 });
 
-function go(step){
-  let newIdx=i+step;
+function go(step) {
+  let newIdx = i + step;
   if (newIdx < 0) {
     newIdx = 0;
   }
@@ -35,49 +33,44 @@ function go(step){
     newIdx = total - 1;
   }
 
-  i=newIdx;
+  i = newIdx;
   render();
 }
 
-function render(){
-    t.style.transform=`translateX(-${i*11.11}%)`;
+function render() {
+  t.style.transform = `translateX(-${i * (100 / total)}%)`;
 }
 
-const s=document.querySelector('.ctr');
-const t=document.querySelector('.pack');
+const c = document.querySelector(".ctr");
+const p = document.querySelector(".pack");
 
-const nBtn=document.getElementById('nBtn');
-const p
-  Btn=document.getElementById('pBtn');
+const nBtn = document.getElementById("nBtn");
+const pBtn = document.getElementById("pBtn");
 
-let i=0;
-let total=6;
+let k = 0;
+let tot = 6;
 
-nBtn.addEventListener("click",function (){
-  go(1)
+nBtn.addEventListener("click", function () {
+  gos(1);
 });
 
-pBtn.addEventListener("click",function (){
-  go(-1)
+pBtn.addEventListener("click", function () {
+  gos(-1);
 });
 
-function go(step){
-  let newIdx=i+step;
-  if (newIdx < 0) {
-    newIdx = 0;
+function gos(step) {
+  let newId = k + step;
+  if (newId < 0) {
+    newId = 0;
   }
-  if (newIdx > total - 1) {
-    newIdx = total - 1;
+  if (newId > tot - 1) {
+    newId = tot - 1;
   }
 
-  i=newIdx;
-  render();
+  k = newId;
+  renders();
 }
 
-function render(){
-    t.style.transform=`translateX(-${i*16.6666}%)`;
+function renders() {
+  p.style.transform = `translateX(-${k * (100 / tot)}%)`;
 }
-
-
-
-
