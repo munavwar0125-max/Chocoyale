@@ -1,5 +1,12 @@
 * {
-  background: ORANGE;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
 }
 
 .hdg {
@@ -71,35 +78,43 @@ button {
 }
 
 .slider {
-  object-fit: contain;
-  height: 550px;
   width: 100%;
-  margin-top: 0px;
+  aspect-ratio: 16 / 9;
+  margin-top: 0;
   overflow: hidden;
   position: relative;
   border-radius: 12px;
-  background: yellow;
+  background: #1b0803;
 }
 
-.pos {
-  height: 100%;
-  width: 100%;
-  object-fit: contain;
-}
 .track {
-  height: 100%;
-  width: 400%;
   display: flex;
-  aspect-ratio: 3/4;
+  width: 400%;
+  height: 100%;
   transition: transform 0.7s ease;
 }
+
 .track img {
+  flex: 0 0 25%;
+  width: 25%;
   height: 100%;
-  width: 50%;
   object-fit: contain;
-  color: #964b01;
+  display: block;
 }
 
+/* Tablet */
+@media (max-width: 1024px) {
+  .slider {
+    aspect-ratio: 4 / 3;
+  }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  .slider {
+    aspect-ratio: 3 / 4;
+  }
+}
 .ctr {
   height: 100%;
   width: 100%;
@@ -157,10 +172,10 @@ button {
 }
 
 #pBtn {
-  height: 100px;
-  width: 100px;
+  height: 50px;
+  width: 50px;
   background: white;
-  font-size: 95px;
+  font-size: 25px;
   color: black;
   cursor: pointer;
   position: absolute;
@@ -168,14 +183,16 @@ button {
   transform: translateY(-50%);
   left: 10px;
   border-radius: 50px;
+  border: 2px solid black;
   text-align: center;
 }
 #nBtn {
-  height: 100px;
-  width: 100px;
+  height: 50px;
+  width: 50px;
   background: white;
   color: black;
-  font-size: 95px;
+  border: 2px solid black;
+  font-size: 25px;
   cursor: pointer;
   position: absolute;
   border-radius: 50px;
@@ -186,11 +203,12 @@ button {
 }
 
 #preBtn {
-  height: 100px;
-  width: 100px;
+  height: 50px;
+  width: 50px;
   background: white;
-  font-size: 95px;
+  font-size: 25px;
   color: black;
+  border: 2px solid black;
   cursor: pointer;
   position: absolute;
   top: 50%;
@@ -200,11 +218,12 @@ button {
   text-align: center;
 }
 #nxtBtn {
-  height: 100px;
-  width: 100px;
+  height: 50px;
+  width: 50px;
   background: white;
+  border: 2px solid black;
   color: black;
-  font-size: 95px;
+  font-size: 25px;
   cursor: pointer;
   position: absolute;
   border-radius: 50px;
