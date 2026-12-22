@@ -1,10 +1,20 @@
 const track = document.querySelector(".track");
+const slider = document.querySelector(".slider");
 const slides = track.children;
 const all = slides.length;
 let idx = 0;
+
+function changeBackground() {
+  slider.style.backgroundImage = `url("${slides[idx].src}")`;
+}
+
+// Initial background
+changeBackground();
+
 setInterval(() => {
   idx = (idx + 1) % all;
   track.style.transform = `translateX(-${idx * (100 / all)}%)`;
+  changeBackground();
 }, 5000);
 
 const s = document.querySelector(".slyr");
@@ -49,6 +59,7 @@ const pBtn = document.getElementById("pBtn");
 
 let k = 0;
 let tot = 6;
+let visible = 2;
 
 nBtn.addEventListener("click", function () {
   gos(1);
@@ -59,15 +70,14 @@ pBtn.addEventListener("click", function () {
 });
 
 function gos(step) {
-  let newId = k + step;
-  if (newId < 0) {
-    newId = 0;
+  k += step;
+  if (k < 0) {
+    k = 0;
   }
-  if (newId > tot - 1) {
-    newId = tot - 1;
+  if (k > tot - visible) {
+    k = tot - visible;
   }
 
-  k = newId;
   renders();
 }
 
